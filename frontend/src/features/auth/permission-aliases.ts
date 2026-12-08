@@ -46,6 +46,9 @@ export const BACKEND_TO_MOBILE: Record<string, string> = {
   "workers:create": "HAMALI_WORK_MANAGE",
   "audit:read": "REPORT_VIEW",
   "approve": "PAYMENT_APPROVE",
+  "rice_millers:read": "SETTINGS_VIEW",
+  "rice_millers:create": "SETTINGS_MANAGE",
+  "rice_millers:update": "SETTINGS_MANAGE",
 };
 
 export function permissionMatches(holdings: string[], required: string): boolean {

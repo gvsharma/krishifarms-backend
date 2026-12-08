@@ -114,6 +114,12 @@ Paginated `data`:
 | GET/POST | `/payment-modes` | Cash, UPI, bank, etc. |
 | PATCH/DELETE | `/payment-modes/{id}` | |
 | GET/POST | `/buyers`, `/agents`, `/vehicle-types`, `/crop-prices` | Platform catalogs |
+| GET/POST | `/rice-millers` | Finder: paddy type, moisture, payment terms, credibility. Money is a decimal string |
+| GET/PATCH/DELETE | `/rice-millers/{miller_id}` | Contact + nested paddy, moisture, deductions, payments |
+| GET/POST | `/rice-millers/{miller_id}/paddy-types` | Accepted varieties (`crop_type_id` and/or `variety_name`) |
+| GET/POST | `/rice-millers/{miller_id}/moisture-bands` | Min/max moisture percent the mill accepts |
+| GET/POST | `/rice-millers/{miller_id}/deduction-patterns` | ₹ per quintal/bag/flat, or percent — not both |
+| GET/POST | `/rice-millers/{miller_id}/payments` | History: `received` (miller paid us) or `paid` (we paid miller) |
 | PATCH/DELETE | `/{resource}/{id}` | Soft-delete |
 | GET/POST | `/comments`, `/tags` | Entity comments / tags |
 

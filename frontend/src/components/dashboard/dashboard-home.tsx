@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Dataset,
   DirectionsCar,
+  Factory,
   Groups,
   LocalAtm,
   People,
@@ -64,6 +65,12 @@ const ADMIN_LINKS = [
     titleKey: "dashboard.admin.buyers",
     descriptionKey: "dashboard.admin.buyersDesc",
     icon: LocalAtm,
+  },
+  {
+    href: ROUTES.riceMillers,
+    titleKey: "dashboard.admin.riceMillers",
+    descriptionKey: "dashboard.admin.riceMillersDesc",
+    icon: Factory,
   },
   {
     href: "/settings/master-data/agents",

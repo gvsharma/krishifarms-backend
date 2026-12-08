@@ -8,6 +8,7 @@ import {
   Dataset,
   Handshake,
   HolidayVillage,
+  Factory,
   Inventory2,
   People,
   Settings,
@@ -91,6 +92,13 @@ export const NAV_SECTIONS: NavSection[] = [
         label: "Procurement",
         labelKey: "nav.procurement",
         icon: Spa,
+        roles: ["OWNER", "MANAGER", "SUPERVISOR"],
+      },
+      {
+        href: ROUTES.riceMillers,
+        label: "Rice millers",
+        labelKey: "nav.riceMillers",
+        icon: Factory,
         roles: ["OWNER", "MANAGER", "SUPERVISOR"],
       },
       {
