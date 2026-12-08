@@ -81,6 +81,7 @@ docs/deploy/           → CI/CD details
 | Villages / Crop types | ✅ | ✅ + village search/get/profile-360 | ✅ | `001`, `003`, `031` | master + platform paths | 1 + Village 360° |
 | Districts / Mandals | ✅ | ✅ | ✅ | `023` | `paths/platform.yaml` | 1 |
 | Platform (buyers, agents, services, prices, payment modes, comments, tags) | ✅ | ✅ | ✅ | `003`, `017`, `018`, `028` | `paths/platform.yaml` | 1b |
+| Vendors (husk buyers, rice brokers) | ✅ | ✅ | ✅ | `044` | `paths/vendors.yaml` | Directory; see `docs/modules/VENDORS.md` |
 | Expense categories | ✅ | ✅ | ✅ | `001` | `paths/platform.yaml` | 1 |
 | Documents | 🟡 | ✅ | 🟡 | `001`, `007` | `paths/documents.yaml` | 1 |
 | Devices / FCM push | ✅ | ✅ | ✅ | `020` | `paths/devices.yaml` | 1 |

@@ -1,0 +1,93 @@
+vendors:
+  get:
+    tags: [Vendors]
+    operationId: listVendors
+    summary: Search husk buyers and rice brokers
+    description: |
+      Org-scoped directory. `org_id` comes from the JWT.
+
+      `buys=husk` returns vendors who buy husk or both.
+      `buys=brokered_rice` returns vendors who broker rice or both.
+      `buys=both` returns only vendors recorded as both.
+
+      `q` matches name, Telugu name, phones, email, contact person, address, objective, and requirements.
+      `objective` and `requirements` are separate substring filters (English or Telugu).
+      Money filter is by `payment_mode_id` (catalog). `typical_rate_inr` is INR NUMERIC(14,2), returned as a decimal string.
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, minimum: 1, default: 1 }
+      - name: page_size
+        in: query
+        schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      - name: q
+        in: query
+        schema: { type: string, maxLength: 200 }
+      - name: buys
+        in: query
+        schema: { $ref: '../schemas/vendors.yaml#/VendorBuys' }
+      - name: reliability
+        in: query
+        schema: { $ref: '../schemas/vendors.yaml#/VendorReliability' }
+      - name: payment_mode_id
+        in: query
+        schema: { type: string, format: uuid }
+      - name: objective
+        in: query
+        schema: { type: string, maxLength: 200 }
+      - name: requirements
+        in: query
+        schema: { type: string, maxLength: 200 }
+      - name: is_active
+        in: query
+        schema: { type: boolean }
+    responses:
+      '200':
+        description: Paginated vendors
+  post:
+    tags: [Vendors]
+    operationId: createVendor
+    summary: Add a husk buyer or rice broker
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/vendors.yaml#/VendorCreate' }
+    responses:
+      '201':
+        description: Created
+      '404':
+        description: Payment mode or village is not in this organisation
+
+vendorById:
+  patch:
+    tags: [Vendors]
+    operationId: updateVendor
+    summary: Update a vendor
+    parameters:
+      - name: row_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/vendors.yaml#/VendorUpdate' }
+    responses:
+      '200':
+        description: Updated
+      '404':
+        description: Vendor, payment mode, or village not found in this organisation
+  delete:
+    tags: [Vendors]
+    operationId: deleteVendor
+    summary: Soft-delete a vendor
+    parameters:
+      - name: row_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      '200':
+        description: Soft-deleted

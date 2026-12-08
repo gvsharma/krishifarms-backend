@@ -1,0 +1,99 @@
+# INR amount as a decimal string. Persisted as NUMERIC(14,2). Do not send a JSON float.
+InrAmount:
+  type: string
+  pattern: '^\d+(\.\d{1,2})?$'
+  example: "850.50"
+  description: INR amount with at most 2 decimal places.
+
+VendorBuys:
+  type: string
+  enum: [husk, brokered_rice, both]
+  description: |
+    husk — buys husk only.
+    brokered_rice — brokers rice only.
+    both — husk and brokered rice.
+
+VendorReliability:
+  type: string
+  enum: [high, medium, low, unknown]
+
+Vendor:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    name: { type: string }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true, description: 10-digit Indian mobile }
+    alternate_phone: { type: string, nullable: true }
+    email: { type: string, format: email, nullable: true }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    village_name: { type: string, nullable: true }
+    gstin: { type: string, nullable: true }
+    buys: { $ref: '#/VendorBuys' }
+    objective: { type: string }
+    objective_te: { type: string, nullable: true }
+    reliability: { $ref: '#/VendorReliability' }
+    payment_mode_id: { $ref: 'common.yaml#/UUID' }
+    payment_mode_name: { type: string, nullable: true }
+    payment_mode_code: { type: string, nullable: true }
+    typical_rate_inr: { $ref: '#/InrAmount' }
+    requirements: { type: string }
+    requirements_te: { type: string, nullable: true }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean }
+    created_by: { $ref: 'common.yaml#/UUID' }
+    created_by_name: { type: string, nullable: true }
+    updated_by: { $ref: 'common.yaml#/UUID' }
+    updated_by_name: { type: string, nullable: true }
+    created_at: { type: string, format: date-time }
+    updated_at: { type: string, format: date-time }
+
+VendorCreate:
+  type: object
+  required: [name, buys, objective, payment_mode_id, requirements]
+  properties:
+    name: { type: string, maxLength: 200 }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true }
+    alternate_phone: { type: string, nullable: true }
+    email: { type: string, format: email, nullable: true }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    gstin: { type: string, nullable: true, maxLength: 20 }
+    buys: { $ref: '#/VendorBuys' }
+    objective: { type: string }
+    objective_te: { type: string, nullable: true }
+    reliability: { $ref: '#/VendorReliability', default: unknown }
+    payment_mode_id: { $ref: 'common.yaml#/UUID' }
+    typical_rate_inr: { $ref: '#/InrAmount' }
+    requirements: { type: string }
+    requirements_te: { type: string, nullable: true }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean, default: true }
+
+VendorUpdate:
+  type: object
+  description: Partial update. Omitted fields stay unchanged.
+  properties:
+    name: { type: string, maxLength: 200 }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true }
+    alternate_phone: { type: string, nullable: true }
+    email: { type: string, format: email, nullable: true }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    gstin: { type: string, nullable: true }
+    buys: { $ref: '#/VendorBuys' }
+    objective: { type: string }
+    objective_te: { type: string, nullable: true }
+    reliability: { $ref: '#/VendorReliability' }
+    payment_mode_id: { $ref: 'common.yaml#/UUID' }
+    typical_rate_inr: { $ref: '#/InrAmount' }
+    requirements: { type: string }
+    requirements_te: { type: string, nullable: true }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean }
