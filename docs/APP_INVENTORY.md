@@ -141,6 +141,7 @@ All paths below are under **`/api/v1`**.
 | Method | Path |
 |--------|------|
 | CRUD | `/activity-types`, `/payment-modes`, `/buyers`, `/agents`, `/vehicle-types`, `/crop-prices` |
+| CRUD | `/buyer-demands` — seekers of paddy, husk, broken rice, paddy waste, corn (`commodity` filter) |
 | GET/POST | `/comments` |
 | GET/POST | `/tags` |
 | DELETE | `/tags/{tag_id}` |
@@ -269,7 +270,7 @@ Workers, work-orders, attendance, rental-*, general `/payments`, document OCR ve
 |--------|--------|----------|
 | **IAM** | `organizations`, `users`, `roles`, `permissions`, `role_permissions`, `refresh_tokens` | ✅ |
 | **Location** | `districts`, `mandals`, `villages` | ✅ |
-| **Masters** | `crop_types`, `expense_categories`, `activity_types`, `payment_modes`, `buyers`, `field_agents`, `vehicle_types`, `crop_price_rules` | ✅ |
+| **Masters** | `crop_types`, `expense_categories`, `activity_types`, `payment_modes`, `buyers`, `field_agents`, `vehicle_types`, `crop_price_rules`, `buyer_demands`, `buyer_demand_commodities` | ✅ |
 | **Farmers** | `farmers`, `farmer_bank_accounts`, `farmer_land_parcels`, `farmer_crop_history` | ✅ |
 | **Procurement** | `procurements`*, `procurement_deductions`, `farmer_ledger_entries`*, `farmer_payments`*, `farmer_payment_allocations` | ✅ |
 | **Field ops** | `field_service_records`, `farms`, `farm_activities` | ✅ |

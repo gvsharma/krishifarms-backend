@@ -58,6 +58,7 @@ alembic downgrade -1
 | `202506210042` | Procurement | Buyer sale assignment: `sale_rate_per_quintal`, `sale_date` on procurements |
 | `202506210042b` | Procurement | Fix `ck_procurements_net_amount` to subtract `spot_deduction_amount` (spot payment pricing) |
 | `202506210043` | Analytics RBAC | `analytics:admin` permission (OWNER-only financial analytics hub) |
+| `202506210046` | Buyer demand | Seekers of paddy, husk, broken rice, paddy waste, or corn. Branched from `043`. `044` and `045` stay free for the vendor and rice-miller PRs |
 
 ## Partition Maintenance
 

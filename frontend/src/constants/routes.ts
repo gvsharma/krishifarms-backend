@@ -13,6 +13,7 @@ export const ROUTES = {
   expenses: "/expenses",
   vehicles: "/vehicles",
   hamali: "/hamali",
+  buyerDemands: "/buyer-demands",
   myProcurements: "/my-procurements",
   workers: "/workers",
   reports: "/reports",

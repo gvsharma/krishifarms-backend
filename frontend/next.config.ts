@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+import { patchNextFontLoader } from "./scripts/patch-next-font-loader";
+
+patchNextFontLoader();
+
 const API_V1_PREFIX = "/api/v1";
 
 const isVercel = Boolean(process.env.VERCEL);

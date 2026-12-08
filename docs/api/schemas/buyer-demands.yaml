@@ -1,0 +1,109 @@
+QuantityQuintals:
+  type: string
+  description: Quintals as a decimal string (NUMERIC(12,2)). Not a JSON number.
+  example: "120.50"
+  pattern: '^\d+(\.\d{1,2})?$'
+
+BuyerDemandCommodity:
+  type: object
+  required: [id, commodity]
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    commodity:
+      type: string
+      enum: [paddy, husk, broken_rice, paddy_waste, corn]
+    corn_condition:
+      type: string
+      nullable: true
+      enum: [wet, dry, both]
+      description: Required when commodity is corn. Omitted for other commodities.
+    quantity_quintals: { $ref: '#/QuantityQuintals' }
+    requirement: { type: string, nullable: true }
+    requirement_te: { type: string, nullable: true }
+
+BuyerDemandCommodityInput:
+  type: object
+  required: [commodity]
+  properties:
+    commodity:
+      type: string
+      enum: [paddy, husk, broken_rice, paddy_waste, corn]
+    corn_condition:
+      type: string
+      nullable: true
+      enum: [wet, dry, both]
+    quantity_quintals: { $ref: '#/QuantityQuintals' }
+    requirement: { type: string, nullable: true }
+    requirement_te: { type: string, nullable: true }
+
+BuyerDemand:
+  type: object
+  required: [id, name, is_active, commodities]
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    name: { type: string }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true, description: 10-digit Indian mobile }
+    gstin: { type: string, nullable: true }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    village_name: { type: string, nullable: true }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean }
+    commodities:
+      type: array
+      items: { $ref: '#/BuyerDemandCommodity' }
+    created_by: { $ref: 'common.yaml#/UUID' }
+    created_by_name: { type: string, nullable: true }
+    updated_by: { $ref: 'common.yaml#/UUID' }
+    updated_by_name: { type: string, nullable: true }
+    created_at: { type: string, format: date-time }
+    updated_at: { type: string, format: date-time }
+
+BuyerDemandCreate:
+  type: object
+  required: [name, commodities]
+  properties:
+    name: { type: string, maxLength: 200 }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true }
+    gstin: { type: string, nullable: true, maxLength: 20 }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean, default: true }
+    commodities:
+      type: array
+      minItems: 1
+      items: { $ref: '#/BuyerDemandCommodityInput' }
+
+BuyerDemandUpdate:
+  type: object
+  properties:
+    name: { type: string, maxLength: 200 }
+    name_te: { type: string, nullable: true }
+    phone: { type: string, nullable: true }
+    gstin: { type: string, nullable: true }
+    contact_person: { type: string, nullable: true }
+    address: { type: string, nullable: true }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    notes: { type: string, nullable: true }
+    is_active: { type: boolean }
+    commodities:
+      type: array
+      minItems: 1
+      description: Replaces the seeker's commodity set when sent.
+      items: { $ref: '#/BuyerDemandCommodityInput' }
+
+BuyerDemandList:
+  type: object
+  required: [items, total, page, page_size]
+  properties:
+    items:
+      type: array
+      items: { $ref: '#/BuyerDemand' }
+    total: { type: integer }
+    page: { type: integer }
+    page_size: { type: integer }
