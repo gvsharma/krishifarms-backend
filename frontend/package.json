@@ -30,7 +30,7 @@
     "@tanstack/react-query": "^5.62.8",
     "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",
-    "next": "^15.5.21",
+    "next": "^15.5.28",
     "next-themes": "^0.4.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -45,17 +45,21 @@
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.5.21",
+    "eslint-config-next": "^15.5.28",
     "postcss": "^8.5.18",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
   },
   "overrides": {
-    "sharp": "^0.35.0",
-    "js-yaml": "^4.3.0",
+    "sharp": "0.35.5",
+    "nanoid": "3.3.18",
+    "source-map-js": "1.2.2",
+    "js-yaml": "4.3.3",
     "minimatch": "^10.2.5",
     "brace-expansion@1": "1.1.16",
-    "brace-expansion@5": "5.0.8",
+    "brace-expansion@5": "5.1.4",
+    "browserslist": "4.29.6",
+    "cross-spawn": "7.1.2",
     "next": {
       "postcss": "8.5.18"
     }

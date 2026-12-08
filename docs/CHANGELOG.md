@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Vendor directory CI** — production `next build` crashed in `next/font` when Google Fonts returned extensionless `/l/font?kit=` URLs (`Cannot read properties of null (reading '1')` in `src/app/layout.tsx`). `frontend/scripts/patch-next-font-loader.ts` (loaded from `next.config.ts`) falls back to `woff2`, matching the Next 16.4.3+ fix that is not in 15.5.x yet. Security scan: bump `next` / `eslint-config-next` to `^15.5.28` and pin `sharp` `0.35.5`, `nanoid` `3.3.18`, `source-map-js` `1.2.2`, `js-yaml` `4.3.3`, `brace-expansion@5` `5.1.4`, `browserslist` `4.29.6`, and `cross-spawn` `7.1.2` so Trivy and `npm audit --audit-level=high` clear on `frontend/package-lock.json`.
 - **Executive analytics profit display** — village/farmer/crop tables and KPIs now show buyer procurement margin (kata + spot + sale-rate spread) distinct from farmer net; gross/net/margin columns with INR formatting; margin trend chart and village heatmap use profit not net payable.
 - **Global mutation loading UX** — app shell shows MUI `Backdrop` + `CircularProgress` during any TanStack Query mutation (save/upload/workflow); linear progress bar remains for fetches only. Procurement create/edit forms disable all inputs and side panel while saving.
 - **Procurement document upload 403** — API `require_permission` now merges `ROLE_PERMISSIONS` catalog with DB `role_permissions` (same gap as mobile RBAC: UI showed upload for MANAGER/SUPERVISOR but backend denied when DB rows were sparse).
