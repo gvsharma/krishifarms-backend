@@ -114,6 +114,8 @@ Paginated `data`:
 | GET/POST | `/payment-modes` | Cash, UPI, bank, etc. |
 | PATCH/DELETE | `/payment-modes/{id}` | |
 | GET/POST | `/buyers`, `/agents`, `/vehicle-types`, `/crop-prices` | Platform catalogs |
+| GET/POST | `/vendors` | Husk buyers and rice brokers; filters `q`, `buys`, `reliability`, `payment_mode_id`, `objective`, `requirements` |
+| PATCH/DELETE | `/vendors/{id}` | Soft-delete; `typical_rate_inr` is a decimal string (`NUMERIC(14,2)`) |
 | PATCH/DELETE | `/{resource}/{id}` | Soft-delete |
 | GET/POST | `/comments`, `/tags` | Entity comments / tags |
 

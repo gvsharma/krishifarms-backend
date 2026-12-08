@@ -38,5 +38,6 @@ from app.modules.users.models import (  # noqa: F401
     RolePermission,
     User,
 )
+from app.modules.vendors.models import Vendor  # noqa: F401
 
 __all__ = ["Base"]

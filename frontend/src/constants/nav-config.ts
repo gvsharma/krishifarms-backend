@@ -10,6 +10,7 @@ import {
   HolidayVillage,
   Inventory2,
   People,
+  Storefront,
   Settings,
   Spa,
 } from "@mui/icons-material";
@@ -99,6 +100,13 @@ export const NAV_SECTIONS: NavSection[] = [
         labelKey: "nav.hamali",
         icon: Inventory2,
         roles: ["OWNER", "MANAGER", "SUPERVISOR", "ACCOUNTANT", "HAMALI"],
+      },
+      {
+        href: ROUTES.vendors,
+        label: "Vendors",
+        labelKey: "nav.vendors",
+        icon: Storefront,
+        roles: ["OWNER", "MANAGER", "SUPERVISOR"],
       },
       {
         href: ROUTES.services,
