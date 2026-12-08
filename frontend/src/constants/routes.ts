@@ -8,6 +8,7 @@ export const ROUTES = {
   farms: "/farms",
   collections: "/collections",
   procurement: "/procurement",
+  riceMillers: "/rice-millers",
   services: "/field-services",
   payments: "/payments",
   expenses: "/expenses",

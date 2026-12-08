@@ -25,6 +25,7 @@ Single reference for **features**, **live APIs**, and **database** as of migrati
 | **Crop & price masters** | Crop types, crop price rules | Settings → Master data |
 
 | **Platform catalogs** | Buyers, field agents, activity types, payment modes, vehicle types | Settings → Master data |
+| **Rice miller finder** | Search mills by paddy, moisture, payment terms, deductions, credibility, contact | `/rice-millers` |
 | **Expense categories** | Fuel/ops category catalog | Settings + expenses |
 | **Farmers registry** | CRUD, search, status, bilingual names, soft delete (OWNER) | `/farmers` |
 | **Farmer 360°** | Relationship hub: summary, stats, timeline, services/farming/proc/finance/ledger, crop intelligence, analytics, recommendations, quick actions | `GET …/profile-360` + web orbit UI |
@@ -141,6 +142,7 @@ All paths below are under **`/api/v1`**.
 | Method | Path |
 |--------|------|
 | CRUD | `/activity-types`, `/payment-modes`, `/buyers`, `/agents`, `/vehicle-types`, `/crop-prices` |
+| Finder + nested CRUD | `/rice-millers` (paddy types, moisture bands, deduction patterns, payments) |
 | GET/POST | `/comments` |
 | GET/POST | `/tags` |
 | DELETE | `/tags/{tag_id}` |

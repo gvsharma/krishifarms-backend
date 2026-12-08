@@ -36,6 +36,7 @@ Inventory of create/update/delete (and admin management) capabilities across the
 | Crop types | Admin list + create/edit | `/crop-types` CRUD | `/settings/master-data/crops` |
 | Crop price rules | Admin list + create/edit | `/crop-prices` CRUD | `/settings/master-data/crop-prices` |
 | Buyers | Admin list + create/edit; procurement picker | `/buyers` CRUD | `/settings/master-data/buyers` |
+| Rice millers | — | `/rice-millers` search + nested terms | `/rice-millers` |
 | Field agents | Admin list + create/edit | `/agents` CRUD | `/settings/master-data/agents` |
 | Vehicle types | Admin list + create/edit | `/vehicle-types` CRUD | `/settings/master-data/vehicle-types` |
 | Activity types | Admin list + create/edit | `/activity-types` CRUD | `/settings/master-data/activity-types` |

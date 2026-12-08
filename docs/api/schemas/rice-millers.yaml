@@ -1,0 +1,266 @@
+# Rice miller finder. Money is a decimal string (NUMERIC), never a JSON float.
+
+DecimalMoney:
+  type: string
+  description: INR amount as a decimal string (NUMERIC(14,2)). Not a JSON float.
+  pattern: '^\d+(\.\d{1,2})?$'
+  example: "25000.50"
+
+DecimalPct:
+  type: string
+  description: Percent as a decimal string (NUMERIC(5,2)), 0–100.
+  pattern: '^\d+(\.\d{1,2})?$'
+  example: "17.50"
+
+PaymentTerms:
+  type: string
+  enum: [one_week, 10_days, 2_weeks, 20_days, custom]
+  description: Same payment-term codes as procurement sales.
+
+CredibilityRating:
+  type: string
+  enum: [unrated, low, fair, good, excellent]
+
+RiceMillerPaddy:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    miller_id: { $ref: 'common.yaml#/UUID' }
+    crop_type_id: { $ref: 'common.yaml#/UUID' }
+    crop_type_name: { type: string }
+    crop_type_name_te: { type: string }
+    variety_name: { type: string, description: Paddy variety, e.g. BPT 5204 }
+    variety_name_te: { type: string }
+    notes: { type: string }
+
+RiceMillerPaddyWrite:
+  type: object
+  description: Provide crop_type_id, variety_name, or both.
+  properties:
+    crop_type_id: { $ref: 'common.yaml#/UUID' }
+    variety_name: { type: string, maxLength: 120 }
+    variety_name_te: { type: string }
+    notes: { type: string }
+
+RiceMillerMoisture:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    miller_id: { $ref: 'common.yaml#/UUID' }
+    min_moisture_pct: { $ref: '#/DecimalPct' }
+    max_moisture_pct: { $ref: '#/DecimalPct' }
+    notes: { type: string }
+    notes_te: { type: string }
+
+RiceMillerMoistureWrite:
+  type: object
+  required: [min_moisture_pct, max_moisture_pct]
+  properties:
+    min_moisture_pct: { $ref: '#/DecimalPct' }
+    max_moisture_pct: { $ref: '#/DecimalPct' }
+    notes: { type: string }
+    notes_te: { type: string }
+
+RiceMillerDeduction:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    miller_id: { $ref: 'common.yaml#/UUID' }
+    name: { type: string }
+    name_te: { type: string }
+    kind:
+      type: string
+      enum: [moisture, bag_weight, quality, impurity, other]
+    basis:
+      type: string
+      enum: [per_quintal, percent, per_bag, flat]
+      description: >
+        per_quintal, per_bag, and flat use amount_inr (INR). percent uses rate_percent only.
+    amount_inr: { $ref: '#/DecimalMoney' }
+    rate_percent: { $ref: '#/DecimalPct' }
+    threshold_moisture_pct: { $ref: '#/DecimalPct' }
+    per_bag_kg:
+      type: string
+      description: Optional bag-weight kata in kilograms (NUMERIC(8,3)).
+      example: "2.000"
+    notes: { type: string }
+    notes_te: { type: string }
+    is_active: { type: boolean }
+
+RiceMillerDeductionWrite:
+  type: object
+  required: [name, kind, basis]
+  properties:
+    name: { type: string, maxLength: 120 }
+    name_te: { type: string }
+    kind:
+      type: string
+      enum: [moisture, bag_weight, quality, impurity, other]
+    basis:
+      type: string
+      enum: [per_quintal, percent, per_bag, flat]
+    amount_inr: { $ref: '#/DecimalMoney' }
+    rate_percent: { $ref: '#/DecimalPct' }
+    threshold_moisture_pct: { $ref: '#/DecimalPct' }
+    per_bag_kg: { type: string, example: "2.000" }
+    notes: { type: string }
+    notes_te: { type: string }
+    is_active: { type: boolean, default: true }
+
+RiceMillerPayment:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    miller_id: { $ref: 'common.yaml#/UUID' }
+    paid_on: { type: string, format: date }
+    direction:
+      type: string
+      enum: [received, paid]
+      description: received = miller paid us for paddy; paid = we paid the miller.
+    amount: { $ref: '#/DecimalMoney' }
+    payment_mode_id: { $ref: 'common.yaml#/UUID' }
+    payment_mode_name: { type: string }
+    payment_mode_name_te: { type: string }
+    reference_no: { type: string }
+    notes: { type: string }
+    notes_te: { type: string }
+
+RiceMillerPaymentWrite:
+  type: object
+  required: [paid_on, direction, amount]
+  properties:
+    paid_on: { type: string, format: date }
+    direction: { type: string, enum: [received, paid] }
+    amount: { $ref: '#/DecimalMoney' }
+    payment_mode_id: { $ref: 'common.yaml#/UUID' }
+    reference_no: { type: string, maxLength: 100 }
+    notes: { type: string }
+    notes_te: { type: string }
+
+RiceMillerSummary:
+  type: object
+  properties:
+    id: { $ref: 'common.yaml#/UUID' }
+    name: { type: string }
+    name_te: { type: string }
+    phone: { type: string, description: 10-digit Indian mobile }
+    alternate_phone: { type: string }
+    contact_person: { type: string }
+    contact_person_te: { type: string }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    payment_terms: { $ref: '#/PaymentTerms' }
+    payment_terms_custom: { type: string }
+    credibility_rating: { $ref: '#/CredibilityRating' }
+    credibility_score: { $ref: '#/DecimalPct' }
+    is_active: { type: boolean }
+    paddy_labels: { type: array, items: { type: string } }
+    paddy_labels_te: { type: array, items: { type: string } }
+    moisture_min_pct: { $ref: '#/DecimalPct' }
+    moisture_max_pct: { $ref: '#/DecimalPct' }
+    deduction_pattern_count: { type: integer }
+    payments_received_inr: { $ref: '#/DecimalMoney' }
+    payments_paid_inr: { $ref: '#/DecimalMoney' }
+
+RiceMillerDetail:
+  allOf:
+    - $ref: '#/RiceMillerSummary'
+    - type: object
+      properties:
+        email: { type: string }
+        address: { type: string }
+        address_te: { type: string }
+        gstin: { type: string, maxLength: 15 }
+        payment_notes: { type: string }
+        payment_notes_te: { type: string }
+        credibility_notes: { type: string }
+        credibility_notes_te: { type: string }
+        notes: { type: string }
+        notes_te: { type: string }
+        paddy_types:
+          type: array
+          items: { $ref: '#/RiceMillerPaddy' }
+        moisture_bands:
+          type: array
+          items: { $ref: '#/RiceMillerMoisture' }
+        deduction_patterns:
+          type: array
+          items: { $ref: '#/RiceMillerDeduction' }
+        payments:
+          type: array
+          items: { $ref: '#/RiceMillerPayment' }
+
+RiceMillerCreate:
+  type: object
+  required: [name]
+  properties:
+    name: { type: string, maxLength: 200 }
+    name_te: { type: string }
+    phone: { type: string }
+    alternate_phone: { type: string }
+    contact_person: { type: string }
+    contact_person_te: { type: string }
+    email: { type: string }
+    address: { type: string }
+    address_te: { type: string }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    gstin: { type: string }
+    payment_terms: { $ref: '#/PaymentTerms' }
+    payment_terms_custom: { type: string }
+    payment_notes: { type: string }
+    payment_notes_te: { type: string }
+    credibility_rating: { $ref: '#/CredibilityRating' }
+    credibility_score: { $ref: '#/DecimalPct' }
+    credibility_notes: { type: string }
+    credibility_notes_te: { type: string }
+    notes: { type: string }
+    notes_te: { type: string }
+    is_active: { type: boolean, default: true }
+    paddy_types:
+      type: array
+      items: { $ref: '#/RiceMillerPaddyWrite' }
+    moisture_bands:
+      type: array
+      items: { $ref: '#/RiceMillerMoistureWrite' }
+    deduction_patterns:
+      type: array
+      items: { $ref: '#/RiceMillerDeductionWrite' }
+    payments:
+      type: array
+      items: { $ref: '#/RiceMillerPaymentWrite' }
+
+RiceMillerUpdate:
+  type: object
+  description: Partial update of miller contact, payment terms, and credibility. Nested rows use their own routes.
+  properties:
+    name: { type: string }
+    name_te: { type: string }
+    phone: { type: string }
+    alternate_phone: { type: string }
+    contact_person: { type: string }
+    contact_person_te: { type: string }
+    email: { type: string }
+    address: { type: string }
+    address_te: { type: string }
+    village_id: { $ref: 'common.yaml#/UUID' }
+    gstin: { type: string }
+    payment_terms: { $ref: '#/PaymentTerms' }
+    payment_terms_custom: { type: string }
+    payment_notes: { type: string }
+    payment_notes_te: { type: string }
+    credibility_rating: { $ref: '#/CredibilityRating' }
+    credibility_score: { $ref: '#/DecimalPct' }
+    credibility_notes: { type: string }
+    credibility_notes_te: { type: string }
+    notes: { type: string }
+    notes_te: { type: string }
+    is_active: { type: boolean }
+
+RiceMillerList:
+  type: object
+  properties:
+    items:
+      type: array
+      items: { $ref: '#/RiceMillerSummary' }
+    total: { type: integer }
+    page: { type: integer }
+    page_size: { type: integer }

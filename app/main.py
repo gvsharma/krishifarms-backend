@@ -25,6 +25,7 @@ from app.modules.farms.router import router as farms_router
 from app.modules.procurements.router import router as procurements_router
 from app.modules.master_data.router import router as master_data_router
 from app.modules.platform.router import router as platform_router
+from app.modules.rice_millers.router import router as rice_millers_router
 from app.modules.legal.router import router as legal_router
 from app.modules.users.router import router as users_router
 from app.modules.utils.router import router as utils_router
@@ -59,6 +60,7 @@ api_v1.include_router(legal_router)
 api_v1.include_router(users_router)
 api_v1.include_router(master_data_router)
 api_v1.include_router(platform_router)
+api_v1.include_router(rice_millers_router)
 api_v1.include_router(farmers_router)
 api_v1.include_router(field_services_router)
 api_v1.include_router(hamali_router)

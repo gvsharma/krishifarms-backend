@@ -1,0 +1,275 @@
+# Anchors expand when this file is parsed, so path items do not keep dangling $refs.
+x-miller-id: &millerId
+  name: miller_id
+  in: path
+  required: true
+  schema: { type: string, format: uuid }
+x-row-id: &rowId
+  name: row_id
+  in: path
+  required: true
+  schema: { type: string, format: uuid }
+
+riceMillers:
+  get:
+    tags: [Rice Millers]
+    operationId: listRiceMillers
+    summary: Find rice millers who can take our paddy
+    description: >
+      Org-scoped search. Filter by accepted paddy variety or crop, a moisture
+      percent that falls inside a miller's band, payment terms, and credibility.
+      Money totals are decimal strings. Soft-deleted millers are omitted.
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, minimum: 1, default: 1 }
+      - name: page_size
+        in: query
+        schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      - name: q
+        in: query
+        schema: { type: string, maxLength: 200 }
+        description: Name, Telugu name, phone, or contact person
+      - name: paddy_type
+        in: query
+        schema: { type: string, maxLength: 120 }
+        description: Matches variety_name or variety_name_te
+      - name: crop_type_id
+        in: query
+        schema: { type: string, format: uuid }
+      - name: moisture_pct
+        in: query
+        schema: { type: string, example: "16.50" }
+        description: Return millers whose accepted moisture band contains this percent
+      - name: min_credibility_score
+        in: query
+        schema: { type: string, example: "70" }
+      - name: credibility_rating
+        in: query
+        schema: { $ref: '../schemas/rice-millers.yaml#/CredibilityRating' }
+      - name: payment_terms
+        in: query
+        schema: { $ref: '../schemas/rice-millers.yaml#/PaymentTerms' }
+      - name: village_id
+        in: query
+        schema: { type: string, format: uuid }
+      - name: is_active
+        in: query
+        schema: { type: boolean }
+      - name: sort
+        in: query
+        schema:
+          type: string
+          enum: [name, -name, credibility_score, -credibility_score]
+          default: name
+    responses:
+      '200':
+        description: Paginated miller summaries
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success: { type: boolean }
+                data: { $ref: '../schemas/rice-millers.yaml#/RiceMillerList' }
+  post:
+    tags: [Rice Millers]
+    operationId: createRiceMiller
+    summary: Capture a rice miller, including optional terms and payment history
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerCreate' }
+    responses:
+      '201':
+        description: Created miller with nested rows
+
+riceMillerById:
+  get:
+    tags: [Rice Millers]
+    operationId: getRiceMiller
+    summary: Miller contact, paddy, moisture, deductions, credibility, and payments
+    parameters:
+      - *millerId
+    responses:
+      '200':
+        description: Miller detail
+  patch:
+    tags: [Rice Millers]
+    operationId: updateRiceMiller
+    summary: Update contact, payment terms, or credibility
+    parameters:
+      - *millerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerUpdate' }
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Rice Millers]
+    operationId: deleteRiceMiller
+    summary: Soft-delete a miller and its nested rows
+    parameters:
+      - *millerId
+    responses:
+      '200': { description: Soft-deleted }
+
+riceMillerPaddyTypes:
+  get:
+    tags: [Rice Millers]
+    operationId: listRiceMillerPaddyTypes
+    parameters:
+      - *millerId
+    responses:
+      '200': { description: Accepted paddy types }
+  post:
+    tags: [Rice Millers]
+    operationId: createRiceMillerPaddyType
+    parameters:
+      - *millerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerPaddyWrite' }
+    responses:
+      '201': { description: Created }
+
+riceMillerPaddyById:
+  patch:
+    tags: [Rice Millers]
+    operationId: updateRiceMillerPaddyType
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Rice Millers]
+    operationId: deleteRiceMillerPaddyType
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Soft-deleted }
+
+riceMillerMoistureBands:
+  get:
+    tags: [Rice Millers]
+    operationId: listRiceMillerMoistureBands
+    parameters:
+      - *millerId
+    responses:
+      '200': { description: Moisture bands }
+  post:
+    tags: [Rice Millers]
+    operationId: createRiceMillerMoistureBand
+    parameters:
+      - *millerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerMoistureWrite' }
+    responses:
+      '201': { description: Created }
+
+riceMillerMoistureById:
+  patch:
+    tags: [Rice Millers]
+    operationId: updateRiceMillerMoistureBand
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Rice Millers]
+    operationId: deleteRiceMillerMoistureBand
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Soft-deleted }
+
+riceMillerDeductionPatterns:
+  get:
+    tags: [Rice Millers]
+    operationId: listRiceMillerDeductionPatterns
+    parameters:
+      - *millerId
+    responses:
+      '200': { description: Deduction patterns }
+  post:
+    tags: [Rice Millers]
+    operationId: createRiceMillerDeductionPattern
+    parameters:
+      - *millerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerDeductionWrite' }
+    responses:
+      '201': { description: Created }
+
+riceMillerDeductionById:
+  patch:
+    tags: [Rice Millers]
+    operationId: updateRiceMillerDeductionPattern
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Rice Millers]
+    operationId: deleteRiceMillerDeductionPattern
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Soft-deleted }
+
+riceMillerPayments:
+  get:
+    tags: [Rice Millers]
+    operationId: listRiceMillerPayments
+    summary: Payment history with received and paid INR totals
+    parameters:
+      - *millerId
+    responses:
+      '200': { description: Payments and Decimal totals }
+  post:
+    tags: [Rice Millers]
+    operationId: createRiceMillerPayment
+    parameters:
+      - *millerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '../schemas/rice-millers.yaml#/RiceMillerPaymentWrite' }
+    responses:
+      '201': { description: Created }
+
+riceMillerPaymentById:
+  patch:
+    tags: [Rice Millers]
+    operationId: updateRiceMillerPayment
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Rice Millers]
+    operationId: deleteRiceMillerPayment
+    parameters:
+      - *millerId
+      - *rowId
+    responses:
+      '200': { description: Soft-deleted }

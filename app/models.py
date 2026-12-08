@@ -10,6 +10,13 @@ from app.modules.documents.models import Document, DocumentLink  # noqa: F401
 from app.modules.farmers.models import Farmer, FarmerBankAccount, FarmerCropHistory, FarmerLandParcel  # noqa: F401
 from app.modules.farmer_payments.models import FarmerPayment, FarmerPaymentAllocation  # noqa: F401
 from app.modules.farms.models import Farm, FarmActivity  # noqa: F401
+from app.modules.rice_millers.models import (  # noqa: F401
+    RiceMiller,
+    RiceMillerDeductionPattern,
+    RiceMillerMoistureBand,
+    RiceMillerPaddyAcceptance,
+    RiceMillerPayment,
+)
 from app.modules.procurements.models import (  # noqa: F401
     FarmerLedgerEntry,
     Procurement,

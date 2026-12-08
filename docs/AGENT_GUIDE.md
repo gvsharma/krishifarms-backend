@@ -81,6 +81,7 @@ docs/deploy/           → CI/CD details
 | Villages / Crop types | ✅ | ✅ + village search/get/profile-360 | ✅ | `001`, `003`, `031` | master + platform paths | 1 + Village 360° |
 | Districts / Mandals | ✅ | ✅ | ✅ | `023` | `paths/platform.yaml` | 1 |
 | Platform (buyers, agents, services, prices, payment modes, comments, tags) | ✅ | ✅ | ✅ | `003`, `017`, `018`, `028` | `paths/platform.yaml` | 1b |
+| Rice millers (finder) | ✅ | ✅ | ✅ | `045` (after vendor `044`) | `paths/rice-millers.yaml` | Search by paddy, moisture, terms, credibility |
 | Expense categories | ✅ | ✅ | ✅ | `001` | `paths/platform.yaml` | 1 |
 | Documents | 🟡 | ✅ | 🟡 | `001`, `007` | `paths/documents.yaml` | 1 |
 | Devices / FCM push | ✅ | ✅ | ✅ | `020` | `paths/devices.yaml` | 1 |
@@ -107,8 +108,8 @@ docs/deploy/           → CI/CD details
 
 | System | Status | Location |
 |--------|--------|----------|
-| Full DB schema | ✅ | `alembic/versions/202506210001`–`033` |
-| RBAC permissions (DB seed) | ✅ | Migration `015` (+ `018`/`022`/`024`/`025`/`027`) |
+| Full DB schema | ✅ | `alembic/versions/202506210001`–`043`, rice millers `045` |
+| RBAC permissions (DB seed) | ✅ | Migration `015` (+ `018`/`022`/`024`/`025`/`027`/`045`) |
 | RBAC permissions (Python seed) | 🟡 Phase 1–3 finance + platform + location/RBAC + assets | `app/shared/permissions.py` |
 | Reporting SQL (8 dashboards) | ✅ | `docs/reporting/sql/` |
 | Analytics Hub API | ✅ Phase 1 | `app/modules/analytics/` + [ANALYTICS.md](./modules/ANALYTICS.md) |
@@ -120,7 +121,7 @@ docs/deploy/           → CI/CD details
 
 ### 3.3 Registered SQLAlchemy models (`app/models.py`)
 
-Phase 1–2b live models include: org/IAM, districts, mandals, villages, crop types, expense categories, expenses, collections, platform catalogs (`ActivityType`, `PaymentMode`, `Buyer`, `FieldAgent`, `VehicleType`, `CropPriceRule`, comments/tags), farmers (+ bank/land), procurements (+ ledger/deductions + buyer/payment terms), farmer payments (+ allocations), documents, devices (`UserDeviceToken`), field services (`FieldServiceRecord`), assets (`Asset`), vehicle trips (`VehicleTrip`), farms (`Farm`/`FarmActivity`), analytics (`AnalyticsDailyOrgFact`), audit/activity.
+Phase 1–2b live models include: org/IAM, districts, mandals, villages, crop types, expense categories, expenses, collections, platform catalogs (`ActivityType`, `PaymentMode`, `Buyer`, `FieldAgent`, `VehicleType`, `CropPriceRule`, comments/tags), rice millers (`RiceMiller` + paddy / moisture / deduction / payment rows), farmers (+ bank/land), procurements (+ ledger/deductions + buyer/payment terms), farmer payments (+ allocations), documents, devices (`UserDeviceToken`), field services (`FieldServiceRecord`), assets (`Asset`), vehicle trips (`VehicleTrip`), farms (`Farm`/`FarmActivity`), analytics (`AnalyticsDailyOrgFact`), audit/activity.
 
 Phase 3–5 remaining tables (workers, rentals, financial_transactions posting, etc.) exist in DB; expenses/collections CRUD live; diesel posts from vehicle trips and field-service `diesel_amount`.
 

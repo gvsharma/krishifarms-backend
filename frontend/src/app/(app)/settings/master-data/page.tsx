@@ -16,6 +16,7 @@ import {
   Groups,
   LocalAtm,
   Payments,
+  Factory,
   Store,
   WorkOutline,
 } from "@mui/icons-material";
@@ -40,6 +41,12 @@ const MASTER_LINKS = [
     title: "Buyers",
     description: "Mill and trader contacts for procurement",
     icon: Store,
+  },
+  {
+    href: "/rice-millers",
+    title: "Rice millers",
+    description: "Find mills by paddy type, moisture, payments, and credibility",
+    icon: Factory,
   },
   {
     href: "/settings/master-data/agents",

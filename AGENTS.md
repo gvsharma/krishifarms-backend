@@ -64,6 +64,7 @@ Mount routers           → app/main.py
 | audit | `/audit-logs`, `/activity-feed` |
 | dashboard | `/dashboard/summary`, `/health` |
 | platform | `/buyers`, `/field-agents`, comments, tags, price rules |
+| rice_millers | `/rice-millers` (paddy, moisture, payments, deductions, credibility) |
 | farmers | `/farmers` (+ bank accounts, land parcels, outstanding, **profile-360**, crop-history, ledger) |
 | procurements | `/procurements` (full workflow) |
 

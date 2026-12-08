@@ -35,6 +35,7 @@ tags:
   - name: Farms
   - name: Procurement
   - name: Hamali
+  - name: Rice Millers
   - name: Payments
   - name: Workers
   - name: Work Orders
@@ -215,6 +216,27 @@ paths:
     $ref: paths/procurement.yaml#/procurementReverse
   /procurements/{procurement_id}/deductions:
     $ref: paths/procurement.yaml#/procurementDeductions
+
+  /rice-millers:
+    $ref: paths/rice-millers.yaml#/riceMillers
+  /rice-millers/{miller_id}:
+    $ref: paths/rice-millers.yaml#/riceMillerById
+  /rice-millers/{miller_id}/paddy-types:
+    $ref: paths/rice-millers.yaml#/riceMillerPaddyTypes
+  /rice-millers/{miller_id}/paddy-types/{row_id}:
+    $ref: paths/rice-millers.yaml#/riceMillerPaddyById
+  /rice-millers/{miller_id}/moisture-bands:
+    $ref: paths/rice-millers.yaml#/riceMillerMoistureBands
+  /rice-millers/{miller_id}/moisture-bands/{row_id}:
+    $ref: paths/rice-millers.yaml#/riceMillerMoistureById
+  /rice-millers/{miller_id}/deduction-patterns:
+    $ref: paths/rice-millers.yaml#/riceMillerDeductionPatterns
+  /rice-millers/{miller_id}/deduction-patterns/{row_id}:
+    $ref: paths/rice-millers.yaml#/riceMillerDeductionById
+  /rice-millers/{miller_id}/payments:
+    $ref: paths/rice-millers.yaml#/riceMillerPayments
+  /rice-millers/{miller_id}/payments/{row_id}:
+    $ref: paths/rice-millers.yaml#/riceMillerPaymentById
 
   /hamali/workers:
     $ref: paths/hamali.yaml#/~1hamali~1workers
