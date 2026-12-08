@@ -9,8 +9,8 @@ from sqlalchemy.dialects import postgresql
 
 from migration_utils import apply_updated_at_trigger, audit_columns, org_fk
 
-revision: str = "202506210044"
-down_revision: Union[str, None] = "202506210043"
+revision: str = "202506210045"
+down_revision: Union[str, None] = "202506210044"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

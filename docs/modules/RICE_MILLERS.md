@@ -4,7 +4,7 @@ Find mills that can take KrishiFarms paddy, and keep the terms we have actually 
 
 Org-scoped. `org_id` comes from the JWT. Reads omit `deleted_at`. Money is `Decimal` / `NUMERIC(14,2)` and is returned as a decimal string (not a JSON float). Names and notes are bilingual EN/TE. Payment-term codes match procurement: `one_week`, `10_days`, `2_weeks`, `20_days`, `custom`.
 
-## Tables (migration `044`)
+## Tables (migration `045`)
 
 | Table | What it stores |
 |-------|----------------|
