@@ -47,6 +47,7 @@ Seed: `python -m scripts.seed_locations` (Rangareddy: Keshampeta, Talakondapally
 | Expense categories | `/expense-categories` | `expense_categories` | ✅ CRUD | 🔲 P1 |
 | Crop prices | `/crop-prices` | `crop_price_rules` | ✅ Phase 1b | 🔲 P2 |
 | Buyers | `/buyers` | `buyers` | ✅ Phase 1b | 🔲 P2 |
+| Buyer demand | `/buyer-demands` | `buyer_demands` | ✅ | 🔲 (web `/buyer-demands`) |
 | Field agents | `/agents` | `field_agents` | ✅ Phase 1b | 🔲 P2 |
 | Services (baler, tractor, seeds, etc.) | `/activity-types` | `activity_types` | ✅ Phase 1b | 🔲 P2 |
 | Vehicle types | `/vehicle-types` | `vehicle_types` | ✅ Phase 1b | 🔲 P2 |
@@ -135,6 +136,7 @@ Next.js settings screens: users, master data, buyers, prices, audit viewer.
 | `comments:read` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `comments:create` | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | `buyers:*` CRUD | ✅ | create/update/read | read | — | — | — |
+| `buyer_demands:*` | ✅ | create/update/read | read | — | — | — |
 | `agents:*` | ✅ | create/update/read | read | — | — | — |
 | `activity_types:*` | ✅ | create/update/read | read | — | — | — |
 | `vehicle_types:*` | ✅ | create/update/read | read | — | read | — |

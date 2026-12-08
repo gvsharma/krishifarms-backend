@@ -17,6 +17,7 @@ import {
   Groups,
   LocalAtm,
   People,
+  Storefront,
   WorkOutline,
 } from "@mui/icons-material";
 import Link from "next/link";
@@ -64,6 +65,12 @@ const ADMIN_LINKS = [
     titleKey: "dashboard.admin.buyers",
     descriptionKey: "dashboard.admin.buyersDesc",
     icon: LocalAtm,
+  },
+  {
+    href: ROUTES.buyerDemands,
+    titleKey: "dashboard.admin.buyerDemands",
+    descriptionKey: "dashboard.admin.buyerDemandsDesc",
+    icon: Storefront,
   },
   {
     href: "/settings/master-data/agents",

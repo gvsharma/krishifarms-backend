@@ -30,6 +30,7 @@ tags:
   - name: Legal
   - name: Master Data
   - name: Platform
+  - name: Buyer demands
   - name: Farmers
   - name: Field Services
   - name: Farms
@@ -139,6 +140,10 @@ paths:
     $ref: paths/platform.yaml#/buyers
   /buyers/{row_id}:
     $ref: paths/platform.yaml#/buyerById
+  /buyer-demands:
+    $ref: paths/buyer-demands.yaml#/buyerDemands
+  /buyer-demands/{row_id}:
+    $ref: paths/buyer-demands.yaml#/buyerDemandById
   /agents:
     $ref: paths/platform.yaml#/agents
   /agents/{row_id}:

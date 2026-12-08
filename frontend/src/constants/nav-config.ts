@@ -12,6 +12,7 @@ import {
   People,
   Settings,
   Spa,
+  Storefront,
 } from "@mui/icons-material";
 import type { SvgIconComponent } from "@mui/icons-material";
 import { ROUTES } from "@/constants/routes";
@@ -91,6 +92,13 @@ export const NAV_SECTIONS: NavSection[] = [
         label: "Procurement",
         labelKey: "nav.procurement",
         icon: Spa,
+        roles: ["OWNER", "MANAGER", "SUPERVISOR"],
+      },
+      {
+        href: ROUTES.buyerDemands,
+        label: "Buyer demand",
+        labelKey: "nav.buyerDemands",
+        icon: Storefront,
         roles: ["OWNER", "MANAGER", "SUPERVISOR"],
       },
       {

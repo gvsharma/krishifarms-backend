@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.exceptions import AppError
 import app.models  # noqa: F401 — register ORM metadata (incl. migration-only stubs)
 from app.modules.assets.router import router as assets_router
+from app.modules.buyer_demands.router import router as buyer_demands_router
 from app.modules.assets.vehicle_trip_router import router as vehicle_trips_router
 from app.modules.audit.router import router as audit_router
 from app.modules.auth.router import router as auth_router
@@ -59,6 +60,7 @@ api_v1.include_router(legal_router)
 api_v1.include_router(users_router)
 api_v1.include_router(master_data_router)
 api_v1.include_router(platform_router)
+api_v1.include_router(buyer_demands_router)
 api_v1.include_router(farmers_router)
 api_v1.include_router(field_services_router)
 api_v1.include_router(hamali_router)

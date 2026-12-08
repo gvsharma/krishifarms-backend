@@ -17,6 +17,7 @@ import {
   LocalAtm,
   Payments,
   Store,
+  Storefront,
   WorkOutline,
 } from "@mui/icons-material";
 import Link from "next/link";
@@ -40,6 +41,12 @@ const MASTER_LINKS = [
     title: "Buyers",
     description: "Mill and trader contacts for procurement",
     icon: Store,
+  },
+  {
+    href: "/buyer-demands",
+    title: "Buyer demand",
+    description: "People seeking paddy, husk, broken rice, waste, or corn",
+    icon: Storefront,
   },
   {
     href: "/settings/master-data/agents",

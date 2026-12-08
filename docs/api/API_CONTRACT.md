@@ -114,6 +114,8 @@ Paginated `data`:
 | GET/POST | `/payment-modes` | Cash, UPI, bank, etc. |
 | PATCH/DELETE | `/payment-modes/{id}` | |
 | GET/POST | `/buyers`, `/agents`, `/vehicle-types`, `/crop-prices` | Platform catalogs |
+| GET/POST | `/buyer-demands` | Seekers of paddy, husk, broken rice, paddy waste, or corn. Filter `commodity`, `corn_condition`, `q` |
+| PATCH/DELETE | `/buyer-demands/{id}` | Soft-delete. See [BUYER_DEMANDS.md](../modules/BUYER_DEMANDS.md) |
 | PATCH/DELETE | `/{resource}/{id}` | Soft-delete |
 | GET/POST | `/comments`, `/tags` | Entity comments / tags |
 

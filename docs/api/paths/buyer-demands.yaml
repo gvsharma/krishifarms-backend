@@ -1,0 +1,74 @@
+buyerDemands:
+  get:
+    tags: [Buyer demands]
+    operationId: listBuyerDemands
+    summary: List people seeking paddy, husk, broken rice, paddy waste, or corn
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, minimum: 1, default: 1 }
+      - name: page_size
+        in: query
+        schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      - name: q
+        in: query
+        description: Name, phone, contact, address, GSTIN, notes, or requirement (EN/TE)
+        schema: { type: string, maxLength: 200 }
+      - name: commodity
+        in: query
+        schema:
+          type: string
+          enum: [paddy, husk, broken_rice, paddy_waste, corn]
+      - name: corn_condition
+        in: query
+        description: Only with commodity=corn. wet and dry also match both; both is exact.
+        schema:
+          type: string
+          enum: [wet, dry, both]
+      - name: is_active
+        in: query
+        schema: { type: boolean }
+    responses:
+      '200':
+        description: Paginated buyer demands (`data` is BuyerDemandList)
+  post:
+    tags: [Buyer demands]
+    operationId: createBuyerDemand
+    summary: Record a seeker and the commodities they want
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/buyer-demands.yaml#/BuyerDemandCreate'
+    responses:
+      '201':
+        description: Created
+
+buyerDemandById:
+  patch:
+    tags: [Buyer demands]
+    operationId: updateBuyerDemand
+    parameters:
+      - name: row_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/buyer-demands.yaml#/BuyerDemandUpdate'
+    responses:
+      '200': { description: Updated }
+  delete:
+    tags: [Buyer demands]
+    operationId: deleteBuyerDemand
+    parameters:
+      - name: row_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      '200': { description: Soft-deleted }
